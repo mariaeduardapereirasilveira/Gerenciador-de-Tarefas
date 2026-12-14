@@ -90,6 +90,7 @@ function criarCardTarefa(tarefa, acoes, modo = "lista") {
     descricao.textContent = tarefa.descricao;
     categoria.textContent = tarefa.categoria;
     prioridade.textContent = tarefa.prioridade;
+    prioridade.dataset.prioridade = tarefa.prioridade;
     data.textContent = formatarData(tarefa.data);
 
     const concluida =

@@ -43,6 +43,8 @@ import { confirmarAcao } from "./modal.js";
 
 
 let tarefas = [];
+let aplicacaoInicializada = false;
+let ultimoDiaVerificado = obterDataLocal();
 let armazenamentoDisponivel = true;
 let tarefaEmEdicao = null;
 let visualizacaoAtual = "lista";
@@ -53,7 +55,13 @@ let categoriasPersonalizadas = [];
 let categoriasDisponiveis = true;
 
 const formTarefa = document.querySelector("#form-tarefa");
+const tituloFormulario = document.querySelector(
+    "#titulo-formulario"
+);
 
+const descricaoFormulario = document.querySelector(
+    "#descricao-formulario"
+);
 const descricao = document.querySelector("#descricao");
 const categoria = document.querySelector("#categoria");
 const prioridade = document.querySelector("#prioridade");
@@ -72,7 +80,9 @@ const selectCategoria = document.querySelector("#filtro-categoria");
 const inputBusca = document.querySelector("#busca-tarefa");
 const selectPrioridade = document.querySelector("#filtro-prioridade");
 const selectOrdenacao = document.querySelector("#ordenacao");
-
+const percentualProgresso = document.querySelector("#percentual-progresso");
+const textoProgresso = document.querySelector("#texto-progresso");
+const barraProgressoPreenchimento = document.querySelector("#barra-progresso-preenchimento");
 const nomeCategoria = document.querySelector("#nome-categoria");
 
 const selectGerenciarCategoria = document.querySelector(
@@ -251,7 +261,10 @@ function limparFormulario() {
     configurarData();
 
     btnAdicionar.textContent = "Adicionar tarefa";
+    tituloFormulario.textContent = "Nova tarefa";
 
+    descricaoFormulario.textContent =
+        "Preencha os dados para adicionar uma tarefa.";
     btnCancelarEdicao.hidden = true;
 }
 
@@ -284,7 +297,10 @@ function iniciarEdicao(id) {
     data.value = tarefa.data;
 
     btnAdicionar.textContent = "Salvar alterações";
+    tituloFormulario.textContent = "Editar tarefa";
 
+    descricaoFormulario.textContent =
+        "Atualize as informações da tarefa selecionada.";
     btnCancelarEdicao.hidden = false;
 
     formTarefa.scrollIntoView({
@@ -422,8 +438,12 @@ function reabrirTarefa(id) {
         return;
     }
 
-    filtro.situacao = "pendente";
-    selectSituacao.value = "pendente";
+    if (
+        ["concluida", "arquivada"].includes(filtro.situacao)
+    ) {
+        filtro.situacao = "pendente";
+        selectSituacao.value = "pendente";
+    }
 
     atualizarInterface();
 
@@ -858,7 +878,25 @@ function configurarCalendario() {
     };
 }
 
+function verificarAtualizacoes() {
+    const hoje = obterDataLocal();
+
+    arquivarTarefasAntigas();
+
+    if (hoje !== ultimoDiaVerificado) {
+        ultimoDiaVerificado = hoje;
+
+        atualizarInterface();
+    }
+}
+
 function inicializar() {
+    if (aplicacaoInicializada) {
+        return;
+    }
+
+    aplicacaoInicializada = true;
+
     configurarTema();
     limparFormulario();
     configurarFiltros();
@@ -868,10 +906,11 @@ function inicializar() {
     carregarTarefas();
     carregarCategorias();
     configurarCategorias();
-    arquivarTarefasAntigas();
+
+    verificarAtualizacoes();
 
     setInterval(
-        arquivarTarefasAntigas,
+        verificarAtualizacoes,
         60 * 1000
     );
 }
@@ -879,4 +918,3 @@ function inicializar() {
 inicializar();
 
 
-inicializar();

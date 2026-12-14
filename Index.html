@@ -15,9 +15,21 @@
   <body>
     <main class="container">
       <div class="tema-controle">
-        <button type="button" id="alternar-tema" aria-pressed="false">
-          <span id="icone-tema" aria-hidden="true">☾</span>
-          <span>Tema escuro</span>
+        <button
+          type="button"
+          id="alternar-tema"
+          class="botao-tema"
+          aria-pressed="false"
+        >
+          <span class="botao-tema-icone" id="icone-tema" aria-hidden="true">
+            ☾
+          </span>
+
+          <span class="botao-tema-conteudo">
+            <strong id="botao-tema-titulo">Tema escuro</strong>
+
+            <small id="botao-tema-subtitulo"> Cherry & Pistachio </small>
+          </span>
         </button>
       </div>
       <header class="cabecalho">
@@ -32,7 +44,18 @@
           </p>
         </div>
 
-        <div class="icone-cabecalho" aria-hidden="true">✓</div>
+        <div class="icone-cabecalho" aria-hidden="true">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <rect width="64" height="64" rx="18" />
+
+            <path
+              d="M32 10 C35 24 40 29 54 32
+            C40 35 35 40 32 54
+            C29 40 24 35 10 32
+            C24 29 29 24 32 10Z"
+            />
+          </svg>
+        </div>
       </header>
 
       <section class="indicadores">
@@ -49,7 +72,7 @@
           <div class="icone indicador-pendente" aria-hidden="true">◷</div>
 
           <div>
-            <span>Pendentes</span>
+            <span>Em aberto</span>
             <strong id="tarefas-pendentes">0</strong>
           </div>
         </div>
@@ -63,16 +86,33 @@
           </div>
         </div>
 
-        <article class="indicador-atrasadas">
-          <span>Tarefas atrasadas</span>
+        <article class="indicador indicador-atrasadas">
+          <div class="icone indicador-atraso" aria-hidden="true">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v6M12 17h.01" />
+            </svg>
+          </div>
 
-          <strong id="tarefas-atrasadas">0</strong>
+          <div>
+            <span>Tarefas atrasadas</span>
+            <strong id="tarefas-atrasadas">0</strong>
+          </div>
         </article>
       </section>
       <section class="progresso-tarefas">
         <div class="progresso-cabecalho">
           <div>
-            <h2>Seu progresso</h2>
+            <h2>Cada passo conta.</h2>
 
             <p id="progresso-descricao">0 de 0 tarefas concluídas</p>
           </div>
@@ -92,9 +132,11 @@
           <div class="icone-titulo" aria-hidden="true">＋</div>
 
           <div>
-            <h2>Nova tarefa</h2>
+            <h2 id="titulo-formulario">Nova tarefa</h2>
 
-            <p>Preencha os dados para adicionar uma tarefa.</p>
+            <p id="descricao-formulario">
+              Preencha os dados para adicionar uma tarefa.
+            </p>
           </div>
         </div>
 
@@ -159,7 +201,45 @@
           </button>
         </form>
         <details class="gerenciar-categorias">
-          <summary>Gerenciar categorias</summary>
+          <summary>
+            <span class="categoria-icone" aria-hidden="true">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M20 13.5 13.5 20a2 2 0 0 1-2.8 0L3 12.3V3h9.3l7.7 7.7a2 2 0 0 1 0 2.8Z"
+                />
+                <circle cx="7.5" cy="7.5" r="1.5" />
+              </svg>
+            </span>
+
+            <span class="categoria-titulo">
+              <strong>Gerenciar categorias</strong>
+              <small>Personalize a organização das suas tarefas.</small>
+            </span>
+
+            <svg
+              class="categoria-seta"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
 
           <div class="categoria-controles">
             <div class="campo-filtro">
@@ -489,7 +569,18 @@
 
     <template id="template-estado-vazio">
       <div class="estado-vazio" id="estado-vazio" role="status">
-        <div class="icone-vazio" aria-hidden="true">♡</div>
+        <div class="icone-vazio" aria-hidden="true">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <circle class="vazio-circulo" cx="60" cy="60" r="44" />
+            <path
+              d="M60 24
+            C64 46 74 56 96 60
+            C74 64 64 74 60 96
+            C56 74 46 64 24 60
+            C46 56 56 46 60 24Z"
+            />
+          </svg>
+        </div>
 
         <h3></h3>
 
