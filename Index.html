@@ -1,177 +1,500 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gerenciador de Tarefas</title>
-    <link rel="stylesheet" href="style.css">
-    <script type="module" src="script.js"></script>
-</head>
+  <head>
+    <meta charset="UTF-8" />
 
-<body>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <title>lume.</title>
+
+    <link rel="stylesheet" href="./css/style.css" />
+
+    <script type="module" src="./js/script.js"></script>
+  </head>
+
+  <body>
     <main class="container">
+      <div class="tema-controle">
+        <button type="button" id="alternar-tema" aria-pressed="false">
+          <span id="icone-tema" aria-hidden="true">☾</span>
+          <span>Tema escuro</span>
+        </button>
+      </div>
+      <header class="cabecalho">
+        <div>
+          <p class="subtitulo">CLAREZA PARA A SUA ROTINA</p>
 
-        <header class="cabecalho">
+          <h1>Lume</h1>
+
+          <p class="descricao">
+            Organize suas atividades, acompanhe seu progresso e mantenha tudo em
+            ordem.
+          </p>
+        </div>
+
+        <div class="icone-cabecalho" aria-hidden="true">✓</div>
+      </header>
+
+      <section class="indicadores">
+        <div class="indicador">
+          <div class="icone indicador-total" aria-hidden="true">☰</div>
+
+          <div>
+            <span>Total de tarefas</span>
+            <strong id="total-tarefas">0</strong>
+          </div>
+        </div>
+
+        <div class="indicador">
+          <div class="icone indicador-pendente" aria-hidden="true">◷</div>
+
+          <div>
+            <span>Pendentes</span>
+            <strong id="tarefas-pendentes">0</strong>
+          </div>
+        </div>
+
+        <div class="indicador">
+          <div class="icone indicador-concluida" aria-hidden="true">✓</div>
+
+          <div>
+            <span>Concluídas</span>
+            <strong id="tarefas-concluidas">0</strong>
+          </div>
+        </div>
+
+        <article class="indicador-atrasadas">
+          <span>Tarefas atrasadas</span>
+
+          <strong id="tarefas-atrasadas">0</strong>
+        </article>
+      </section>
+      <section class="progresso-tarefas">
+        <div class="progresso-cabecalho">
+          <div>
+            <h2>Seu progresso</h2>
+
+            <p id="progresso-descricao">0 de 0 tarefas concluídas</p>
+          </div>
+
+          <strong id="progresso-porcentagem">0%</strong>
+        </div>
+
+        <progress
+          id="progresso-barra"
+          max="100"
+          value="0"
+          aria-label="Progresso das tarefas"
+        ></progress>
+      </section>
+      <section class="cadastro">
+        <div class="titulo-secao">
+          <div class="icone-titulo" aria-hidden="true">＋</div>
+
+          <div>
+            <h2>Nova tarefa</h2>
+
+            <p>Preencha os dados para adicionar uma tarefa.</p>
+          </div>
+        </div>
+
+        <form id="form-tarefa">
+          <div class="campo campo-descricao">
+            <label for="descricao"> Descrição </label>
+
+            <input
+              type="text"
+              id="descricao"
+              name="descricao"
+              placeholder="Ex.: Fazer exercícios de JavaScript"
+            />
+          </div>
+
+          <div class="linha-formulario">
+            <div class="campo">
+              <label for="categoria"> Categoria </label>
+
+              <select id="categoria" name="categoria">
+                <option value="">Selecione uma categoria</option>
+
+                <option value="Estudos">Estudos</option>
+                <option value="Trabalho">Trabalho</option>
+                <option value="Pessoal">Pessoal</option>
+                <option value="Casa">Casa</option>
+                <option value="Outros">Outros</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="prioridade"> Prioridade </label>
+
+              <select id="prioridade" name="prioridade">
+                <option value="">Selecione a prioridade</option>
+
+                <option value="Baixa">Baixa</option>
+                <option value="Média">Média</option>
+                <option value="Alta">Alta</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="data"> Data de conclusão </label>
+
+              <input type="date" id="data" name="data" />
+            </div>
+          </div>
+
+          <button type="submit" class="botao-adicionar">
+            <span aria-hidden="true">＋</span>
+
+            Adicionar tarefa
+          </button>
+          <button
+            type="button"
+            id="cancelar-edicao"
+            class="botao botao-cancelar"
+            hidden
+          >
+            Cancelar edição
+          </button>
+        </form>
+        <details class="gerenciar-categorias">
+          <summary>Gerenciar categorias</summary>
+
+          <div class="categoria-controles">
+            <div class="campo-filtro">
+              <label for="nome-categoria"> Nome da categoria </label>
+
+              <input
+                type="text"
+                id="nome-categoria"
+                maxlength="40"
+                placeholder="Ex.: Projetos pessoais"
+              />
+            </div>
+
+            <button type="button" id="adicionar-categoria">
+              Adicionar categoria
+            </button>
+
+            <div class="campo-filtro">
+              <label for="gerenciar-categoria">
+                Categorias personalizadas
+              </label>
+
+              <select id="gerenciar-categoria">
+                <option value="">Selecionar categoria</option>
+              </select>
+            </div>
+
+            <div class="categoria-acoes">
+              <button type="button" id="renomear-categoria">Renomear</button>
+
+              <button type="button" id="excluir-categoria">Excluir</button>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="filtros">
+        <div class="titulo-filtros">
+          <h2>Minhas tarefas</h2>
+
+          <span id="contador-tarefas"> 0 tarefas </span>
+        </div>
+
+        <div class="controles-filtro">
+          <div class="campo-filtro">
+            <label for="busca-tarefa">Buscar tarefa</label>
+
+            <input type="search" id="busca-tarefa" placeholder="Buscar..." />
+          </div>
+
+          <div class="campo-filtro">
+            <label for="filtro-status">Situação</label>
+
+            <select id="filtro-status">
+              <option value="todas">Todas</option>
+              <option value="pendente">Pendentes</option>
+              <option value="em_andamento">Em andamento</option>
+              <option value="concluida">Concluídas</option>
+              <option value="atrasadas">Atrasadas</option>
+              <option value="arquivada">Arquivadas</option>
+            </select>
+          </div>
+
+          <div class="campo-filtro">
+            <label for="filtro-categoria">Categoria</label>
+
+            <select id="filtro-categoria">
+              <option value="todas">Todas</option>
+              <option value="Estudos">Estudos</option>
+              <option value="Trabalho">Trabalho</option>
+              <option value="Pessoal">Pessoal</option>
+              <option value="Casa">Casa</option>
+              <option value="Outros">Outros</option>
+            </select>
+          </div>
+
+          <div class="campo-filtro">
+            <label for="filtro-prioridade">Prioridade</label>
+
+            <select id="filtro-prioridade">
+              <option value="todas">Todas</option>
+              <option value="Alta">Alta</option>
+              <option value="Média">Média</option>
+              <option value="Baixa">Baixa</option>
+            </select>
+          </div>
+
+          <div class="campo-filtro">
+            <label for="ordenacao">Ordenar por</label>
+
+            <select id="ordenacao">
+              <option value="cadastro">Cadastro</option>
+              <option value="data-asc">Prazo mais próximo</option>
+              <option value="data-desc">Prazo mais distante</option>
+              <option value="prioridade">Prioridade</option>
+              <option value="alfabetica">Nome (A-Z)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+      <div class="barra-visualizacao">
+        <span>Visualização</span>
+
+        <div class="visualizacoes">
+          <button type="button" data-visualizacao="lista" aria-pressed="true">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1" />
+            </svg>
+            Lista
+          </button>
+
+          <button type="button" data-visualizacao="kanban" aria-pressed="false">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="4" width="5" height="16" rx="1" />
+              <rect x="10" y="4" width="5" height="11" rx="1" />
+              <rect x="17" y="4" width="4" height="14" rx="1" />
+            </svg>
+            Kanban
+          </button>
+
+          <button
+            type="button"
+            data-visualizacao="calendario"
+            aria-pressed="false"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="5" width="18" height="16" rx="2" />
+              <path d="M16 3v4M8 3v4M3 10h18" />
+            </svg>
+            Calendário
+          </button>
+        </div>
+      </div>
+      <div class="dica-gestos">
+        <h3>Atalhos por gestos</h3>
+
+        <div class="gestos-instrucoes">
+          <div class="gesto-instrucao gesto-instrucao-excluir">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+
             <div>
-                <p class="subtitulo">ORGANIZE SUA ROTINA</p>
-                <h1>Gerenciador de Tarefas</h1>
-                <p class="descricao">
-                    Organize suas atividades, acompanhe seu progresso
-                    e mantenha tudo em ordem.
-                </p>
+              <strong>Excluir tarefa</strong>
+              <span>Arraste para a esquerda</span>
             </div>
 
-            <div class="icone-cabecalho">
-                ✓
-            </div>
-        </header>
+            <svg
+              class="gesto-icone"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 6h18M8 6V3h8v3M19 6l-1 15H6L5 6M10 10v7M14 10v7" />
+            </svg>
+          </div>
 
+          <div class="gesto-instrucao gesto-instrucao-concluir">
+            <svg
+              class="gesto-icone"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="m8 12 3 3 5-6" />
+            </svg>
 
-        <section class="indicadores">
-
-            <div class="indicador">
-                <div class="icone indicador-total">☰</div>
-                <div>
-                    <span>Total de tarefas</span>
-                    <strong id="total-tarefas">0</strong>
-                </div>
-            </div>
-
-            <div class="indicador">
-                <div class="icone indicador-pendente">◷</div>
-                <div>
-                    <span>Pendentes</span>
-                    <strong id="tarefas-pendentes">0</strong>
-                </div>
-            </div>
-
-            <div class="indicador">
-                <div class="icone indicador-concluida">✓</div>
-                <div>
-                    <span>Concluídas</span>
-                    <strong id="tarefas-concluidas">0</strong>
-                </div>
-            </div>
-
-        </section>
-
-
-        <section class="cadastro">
-
-            <div class="titulo-secao">
-                <div class="icone-titulo">＋</div>
-                <div>
-                    <h2>Nova tarefa</h2>
-                    <p>Preencha os dados para adicionar uma tarefa.</p>
-                </div>
+            <div>
+              <strong>Concluir tarefa</strong>
+              <span>Arraste para a direita</span>
             </div>
 
-            <form id="form-tarefa">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </div>
+        </div>
+      </div>
+      <section
+        class="lista-tarefas"
+        id="lista-tarefas"
+        aria-label="Lista de tarefas"
+      ></section>
+      <section
+        id="quadro-kanban"
+        class="quadro-kanban"
+        aria-label="Quadro Kanban"
+        hidden
+      ></section>
 
-                <div class="campo campo-descricao">
-                    <label for="descricao">Descrição</label>
-                    <input
-                        type="text"
-                        id="descricao"
-                        name="descricao"
-                        placeholder="Ex.: Fazer exercícios de JavaScript"
-                        
-                    >
-                </div>
+      <section
+        id="calendario"
+        class="calendario"
+        aria-label="Calendário de tarefas"
+        hidden
+      >
+        <div class="calendario-cabecalho">
+          <h2 id="calendario-mes" aria-live="polite"></h2>
 
-                <div class="linha-formulario">
+          <div class="calendario-navegacao">
+            <button type="button" id="mes-anterior" aria-label="Mês anterior">
+              ←
+            </button>
 
-                    <div class="campo">
-                        <label for="categoria">Categoria</label>
-                        <select id="categoria" name="categoria" >
-                            <option value="">Selecione uma categoria</option>
-                            <option value="Estudos">Estudos</option>
-                            <option value="Trabalho">Trabalho</option>
-                            <option value="Pessoal">Pessoal</option>
-                            <option value="Casa">Casa</option>
-                            <option value="Outros">Outros</option>
-                        </select>
-                    </div>
+            <button type="button" id="calendario-hoje">Hoje</button>
 
-                    <div class="campo">
-                        <label for="prioridade">Prioridade</label>
-                        <select id="prioridade" name="prioridade" >
-                            <option value="">Selecione a prioridade</option>
-                            <option value="Baixa">Baixa</option>
-                            <option value="Média">Média</option>
-                            <option value="Alta">Alta</option>
-                        </select>
-                    </div>
+            <button type="button" id="mes-seguinte" aria-label="Próximo mês">
+              →
+            </button>
+          </div>
+        </div>
 
-                    <div class="campo">
-                        <label for="data">Data de conclusão</label>
-                        <input
-                            type="date"
-                            id="data"
-                            name="data"
-                            
-                        >
-                    </div>
+        <div class="calendario-semana">
+          <span>Dom</span>
+          <span>Seg</span>
+          <span>Ter</span>
+          <span>Qua</span>
+          <span>Qui</span>
+          <span>Sex</span>
+          <span>Sáb</span>
+        </div>
 
-                </div>
+        <div id="calendario-dias" class="calendario-dias"></div>
 
-                <button type="submit" class="botao-adicionar">
-                    <span>＋</span>
-                    Adicionar tarefa
-                </button>
+        <div class="calendario-legenda">
+          <span data-status="pendente">Pendente</span>
+          <span data-status="em_andamento">Em andamento</span>
+          <span data-status="concluida">Concluída</span>
+          <span data-status="atrasada">Atrasada</span>
+          <span data-status="arquivada">Arquivada</span>
+        </div>
 
-            </form>
+        <div class="calendario-detalhes">
+          <h3 id="calendario-dia-selecionado"></h3>
 
-        </section>
+          <p id="calendario-quantidade"></p>
 
-
-        <section class="filtros">
-
-            <div class="titulo-filtros">
-                <h2>Minhas tarefas</h2>
-                <span id="contador-tarefas">0 tarefas</span>
-            </div>
-
-            <div class="controles-filtro">
-
-                <div class="campo-filtro">
-                    <label for="filtro-status">Situação</label>
-                    <select id="filtro-status">
-                        <option value="todas">Todas</option>
-                        <option value="pendente">Pendentes</option>
-                        <option value="concluida">Concluídas</option>
-                    </select>
-                </div>
-
-                <div class="campo-filtro">
-                    <label for="filtro-categoria">Categoria</label>
-                    <select id="filtro-categoria">
-                        <option value="todas">Todas</option>
-                        <option value="Estudos">Estudos</option>
-                        <option value="Trabalho">Trabalho</option>
-                        <option value="Pessoal">Pessoal</option>
-                        <option value="Casa">Casa</option>
-                        <option value="Outros">Outros</option>
-                    </select>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <section class="lista-tarefas" id="lista-tarefas">
-
-            <div class="estado-vazio" id="estado-vazio">
-                <div class="icone-vazio">♡</div>
-                <h3>Nenhuma tarefa cadastrada</h3>
-                <p>Adicione uma tarefa para começar!</p>
-            </div>
-
-        </section>
-
+          <div id="calendario-tarefas" class="calendario-tarefas"></div>
+        </div>
+      </section>
     </main>
 
-</body>
+    <template id="template-tarefa">
+      <div class="tarefa">
+        <div class="tarefa-conteudo">
+          <h3 class="tarefa-descricao"></h3>
+
+          <div class="tarefa-informacoes">
+            <span class="tarefa-categoria"></span>
+
+            <span class="tarefa-prioridade"></span>
+
+            <span class="tarefa-data"></span>
+          </div>
+        </div>
+
+        <div class="tarefa-acoes">
+          <button type="button" class="botao botao-editar">Editar</button>
+
+          <button type="button" class="botao botao-concluir">Concluir</button>
+
+          <button type="button" class="botao botao-excluir">Excluir</button>
+        </div>
+      </div>
+    </template>
+
+    <template id="template-estado-vazio">
+      <div class="estado-vazio" id="estado-vazio" role="status">
+        <div class="icone-vazio" aria-hidden="true">♡</div>
+
+        <h3></h3>
+
+        <p></p>
+      </div>
+    </template>
+  </body>
 </html>
