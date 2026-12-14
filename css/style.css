@@ -1694,3 +1694,312 @@ html[data-tema="escuro"] .calendario-vazio {
         flex-wrap: wrap;
     }
 }
+
+.modal-confirmacao {
+    width: min(420px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    box-sizing: border-box;
+    margin: auto;
+    padding: 28px;
+    border: 1px solid #e5cfd5;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #713848;
+    box-shadow: 0 20px 60px rgba(50, 20, 35, 0.2);
+}
+
+.modal-confirmacao::backdrop {
+    background: rgba(25, 15, 22, 0.6);
+    backdrop-filter: blur(4px);
+}
+
+.modal-icone {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 20px;
+    border-radius: 14px;
+    background: #fce8e8;
+    color: #a13d4a;
+}
+
+.modal-confirmacao h2 {
+    margin: 0 0 12px;
+    font-size: 23px;
+    color: #713848;
+}
+
+.modal-confirmacao p {
+    margin: 0;
+    color: #956673;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.modal-acoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #e5cfd5;
+}
+
+.modal-acoes button {
+    min-height: 44px;
+    padding: 12px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.modal-cancelar {
+    background: #f8f0f3;
+    color: #713848;
+    border-color: #e5cfd5 !important;
+}
+
+.modal-cancelar:hover {
+    background: #f3dfe3;
+}
+
+.modal-confirmar {
+    background: #a13d4a;
+    color: #ffffff;
+}
+
+.modal-confirmar:hover {
+    background: #85303b;
+}
+
+.modal-acoes button:focus-visible {
+    outline: 2px solid #c77884;
+    outline-offset: 3px;
+}
+
+html[data-tema="escuro"] .modal-confirmacao {
+    background: var(--tema-superficie);
+    border-color: var(--tema-borda);
+    color: var(--tema-texto);
+}
+
+html[data-tema="escuro"] .modal-icone {
+    background: #513039;
+    color: #ffc0c9;
+}
+
+html[data-tema="escuro"] .modal-acoes {
+    border-color: var(--tema-borda);
+}
+
+html[data-tema="escuro"] .modal-cancelar {
+    background: var(--tema-campo);
+    color: var(--tema-texto);
+    border-color: var(--tema-borda) !important;
+}
+
+html[data-tema="escuro"] .modal-cancelar:hover {
+    background: var(--tema-rosa-suave);
+}
+
+@media (max-width: 400px) {
+    .modal-confirmacao {
+        padding: 20px;
+    }
+
+    .modal-acoes {
+        grid-template-columns: 1fr;
+    }
+}
+
+.lume-toasts {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: min(360px, calc(100% - 48px));
+    max-height: 70vh;
+    overflow-y: auto;
+    pointer-events: none;
+}
+
+.lume-toast {
+    --toast-cor: #713848;
+    --toast-fundo-icone: #f3dfe3;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #e5cfd5;
+    border-left: 4px solid var(--toast-cor);
+    border-radius: 12px;
+    background: #ffffff;
+    color: #713848;
+    box-shadow: 0 8px 24px rgba(50, 20, 35, 0.12);
+    pointer-events: auto;
+    animation: lume-toast-entrada 0.3s ease both;
+}
+
+.lume-toast-success {
+    --toast-cor: #397555;
+    --toast-fundo-icone: #e4f2e9;
+}
+
+.lume-toast-warning {
+    --toast-cor: #956b2d;
+    --toast-fundo-icone: #fff1d9;
+}
+
+.lume-toast-error {
+    --toast-cor: #a13d4a;
+    --toast-fundo-icone: #fce8e8;
+}
+
+.lume-toast-info {
+    --toast-cor: #526b9b;
+    --toast-fundo-icone: #e7edf8;
+}
+
+.lume-toast-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--toast-fundo-icone);
+    color: var(--toast-cor);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.lume-toast-conteudo {
+    flex: 1;
+    min-width: 0;
+}
+
+.lume-toast-conteudo strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--toast-cor);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.lume-toast-conteudo p {
+    margin: 0;
+    color: #713848;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.lume-toast-fechar {
+    flex-shrink: 0;
+    padding: 6px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #956673;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lume-toast-fechar:hover {
+    background: #f3dfe3;
+}
+
+.lume-toast-fechar:focus-visible {
+    outline: 2px solid var(--toast-cor);
+    outline-offset: 2px;
+}
+
+.lume-visualmente-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+@keyframes lume-toast-entrada {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+html[data-tema="escuro"] .lume-toast {
+    background: var(--tema-superficie);
+    border-color: var(--tema-borda);
+    border-left-color: var(--toast-cor);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+html[data-tema="escuro"] .lume-toast-success {
+    --toast-cor: #a3ceb5;
+    --toast-fundo-icone: #294638;
+}
+
+html[data-tema="escuro"] .lume-toast-warning {
+    --toast-cor: #e6c387;
+    --toast-fundo-icone: #493a29;
+}
+
+html[data-tema="escuro"] .lume-toast-error {
+    --toast-cor: #ffc0c9;
+    --toast-fundo-icone: #513039;
+}
+
+html[data-tema="escuro"] .lume-toast-info {
+    --toast-cor: #b5c7ed;
+    --toast-fundo-icone: #303c56;
+}
+
+html[data-tema="escuro"] .lume-toast-conteudo p {
+    color: var(--tema-texto);
+}
+
+html[data-tema="escuro"] .lume-toast-fechar {
+    color: var(--tema-secundario);
+}
+
+html[data-tema="escuro"] .lume-toast-fechar:hover {
+    background: var(--tema-rosa-suave);
+}
+
+@media (max-width: 480px) {
+    .lume-toasts {
+        right: 12px;
+        bottom: 12px;
+        width: calc(100% - 24px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lume-toast {
+        animation: none;
+    }
+}

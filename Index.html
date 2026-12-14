@@ -496,5 +496,62 @@
         <p></p>
       </div>
     </template>
+
+    <dialog
+      id="modal-confirmacao"
+      class="modal-confirmacao"
+      aria-labelledby="modal-titulo"
+      aria-describedby="modal-mensagem"
+    >
+      <div class="modal-icone">
+        <svg
+          width="26"
+          height="26"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 6h18M8 6V3h8v3M19 6l-1 15H6L5 6M10 10v7M14 10v7" />
+        </svg>
+      </div>
+
+      <h2 id="modal-titulo"></h2>
+
+      <p id="modal-mensagem"></p>
+
+      <form method="dialog" class="modal-acoes">
+        <button type="submit" value="cancelar" class="modal-cancelar" autofocus>
+          Cancelar
+        </button>
+
+        <button
+          type="submit"
+          value="confirmar"
+          id="modal-confirmar"
+          class="modal-confirmar"
+        >
+          Confirmar
+        </button>
+      </form>
+    </dialog>
+
+    <div
+      id="lume-toasts"
+      class="lume-toasts"
+      role="region"
+      aria-label="Notificações"
+    ></div>
+
+    <div
+      id="lume-toast-live"
+      class="lume-visualmente-oculto"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
   </body>
 </html>

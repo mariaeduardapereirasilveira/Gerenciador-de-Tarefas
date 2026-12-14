@@ -39,6 +39,8 @@ import {
     validarCategoria
 } from "./categories.js";
 import { configurarTema } from "./theme.js";
+import { confirmarAcao } from "./modal.js";
+
 
 let tarefas = [];
 let armazenamentoDisponivel = true;
@@ -293,13 +295,12 @@ function iniciarEdicao(id) {
     descricao.focus({ preventScroll: true });
 }
 
-
 function configurarFormulario() {
-    btnCancelarEdicao.addEventListener("click", () => {
+    btnCancelarEdicao.onclick = () => {
         limparFormulario();
-    });
+    };
 
-    formTarefa.addEventListener("submit", (event) => {
+    formTarefa.onsubmit = (event) => {
         event.preventDefault();
 
         if (
@@ -332,7 +333,7 @@ function configurarFormulario() {
         } else {
             adicionarTarefa(dados);
         }
-    });
+    };
 }
 
 
@@ -430,22 +431,28 @@ function reabrirTarefa(id) {
 }
 
 
-function excluirTarefa(id) {
+async function excluirTarefa(id) {
     const tarefa = obterTarefa(tarefas, id);
 
     if (!tarefa) {
         return;
     }
 
-    const confirmacao = window.confirm(
-        `Deseja realmente excluir a tarefa "${tarefa.descricao}"?`
-    );
+    const confirmacao = await confirmarAcao({
+        titulo: "Excluir tarefa?",
+        mensagem: `Você está prestes a excluir a tarefa "${tarefa.descricao}". Essa ação não poderá ser desfeita.`,
+        textoConfirmar: "Excluir tarefa"
+    });
 
     if (!confirmacao) {
         return;
     }
 
     const novasTarefas = excluir(tarefas, id);
+
+    if (novasTarefas === tarefas) {
+        return;
+    }
 
     if (!salvarTarefas(novasTarefas)) {
         return;
@@ -599,7 +606,7 @@ function carregarCategorias() {
 }
 
 
-function alterarCategoria(acao) {
+async function alterarCategoria(acao) {
     if (!categoriasDisponiveis || !armazenamentoDisponivel) {
         toast("O armazenamento está indisponível.", "warning");
         return;
@@ -640,9 +647,11 @@ function alterarCategoria(acao) {
     }
 
     if (acao === "excluir") {
-        const confirmacao = window.confirm(
-            `Excluir "${antiga}"? As tarefas dessa categoria serão transferidas para Outros.`
-        );
+        const confirmacao = await confirmarAcao({
+            titulo: "Excluir categoria?",
+            mensagem: `As tarefas da categoria "${antiga}" serão transferidas para Outros. Nenhuma tarefa será excluída.`,
+            textoConfirmar: "Excluir categoria"
+        });
 
         if (!confirmacao) {
             return;
@@ -736,21 +745,21 @@ function alterarCategoria(acao) {
 
 
 function configurarCategorias() {
-    btnAdicionarCategoria.addEventListener("click", () => {
+    btnAdicionarCategoria.onclick = () => {
         alterarCategoria("adicionar");
-    });
+    };
 
-    btnRenomearCategoria.addEventListener("click", () => {
+    btnRenomearCategoria.onclick = () => {
         alterarCategoria("renomear");
-    });
+    };
 
-    btnExcluirCategoria.addEventListener("click", () => {
+    btnExcluirCategoria.onclick = () => {
         alterarCategoria("excluir");
-    });
+    };
 
-    selectGerenciarCategoria.addEventListener("change", () => {
+    selectGerenciarCategoria.onchange = () => {
         nomeCategoria.value = selectGerenciarCategoria.value;
-    });
+    };
 }
 
 function moverTarefa(id, status) {
