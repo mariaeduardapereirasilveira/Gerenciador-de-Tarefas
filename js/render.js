@@ -88,6 +88,20 @@ function criarCardTarefa(tarefa, acoes, modo = "lista") {
     card.dataset.status = tarefa.status;
 
     descricao.textContent = tarefa.descricao;
+    btnEditar.setAttribute(
+        "aria-label",
+        `Editar tarefa: ${tarefa.descricao}`
+    );
+
+    btnExcluir.setAttribute(
+        "aria-label",
+        `Excluir tarefa: ${tarefa.descricao}`
+    );
+
+    btnConcluir.setAttribute(
+        "aria-label",
+        `Concluir tarefa: ${tarefa.descricao}`
+    );
     categoria.textContent = tarefa.categoria;
     prioridade.textContent = tarefa.prioridade;
     prioridade.dataset.prioridade = tarefa.prioridade;
@@ -117,7 +131,10 @@ function criarCardTarefa(tarefa, acoes, modo = "lista") {
         btnEditar.remove();
 
         btnConcluir.textContent = "Reabrir";
-
+        btnConcluir.setAttribute(
+            "aria-label",
+            `Reabrir tarefa: ${tarefa.descricao}`
+        );
         btnConcluir.addEventListener("click", () => {
             acoes.reabrir(tarefa.id);
         });
@@ -137,17 +154,20 @@ function criarCardTarefa(tarefa, acoes, modo = "lista") {
     });
     if (modo === "lista") {
         configurarGestos(card, tarefa, acoes);
+    }
 
-        if (tarefa.status === "em_andamento") {
-            const status = document.createElement("span");
+    if (
+        modo !== "kanban" &&
+        tarefa.status === "em_andamento"
+    ) {
+        const status = document.createElement("span");
 
-            status.className = "tarefa-em-andamento";
-            status.textContent = "Em andamento";
+        status.className = "tarefa-em-andamento";
+        status.textContent = "Em andamento";
 
-            card.querySelector(
-                ".tarefa-informacoes"
-            ).appendChild(status);
-        }
+        card.querySelector(
+            ".tarefa-informacoes"
+        ).appendChild(status);
     }
 
     return fragmento;

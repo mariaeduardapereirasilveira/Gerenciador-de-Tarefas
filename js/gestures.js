@@ -94,12 +94,14 @@ export function configurarGestos(card, tarefa, acoes) {
         if (
             !["pendente", "em_andamento"].includes(tarefa.status) &&
             deslocamento > 0
-        )
+        ) {
+            deslocamento = 0;
+        }
 
-            card.style.setProperty(
-                "--gesto-x",
-                `${deslocamento}px`
-            );
+        card.style.setProperty(
+            "--gesto-x",
+            `${deslocamento}px`
+        );
 
         card.classList.toggle(
             "gesto-concluir",

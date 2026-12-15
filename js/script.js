@@ -80,9 +80,6 @@ const selectCategoria = document.querySelector("#filtro-categoria");
 const inputBusca = document.querySelector("#busca-tarefa");
 const selectPrioridade = document.querySelector("#filtro-prioridade");
 const selectOrdenacao = document.querySelector("#ordenacao");
-const percentualProgresso = document.querySelector("#percentual-progresso");
-const textoProgresso = document.querySelector("#texto-progresso");
-const barraProgressoPreenchimento = document.querySelector("#barra-progresso-preenchimento");
 const nomeCategoria = document.querySelector("#nome-categoria");
 
 const selectGerenciarCategoria = document.querySelector(
